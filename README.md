@@ -1,0 +1,29 @@
+# Loop & Pip
+
+[Watch stories](https://acceleratedata.github.io/loop-and-pip/) · [Episode catalog](docs/episodes.json)
+
+This little website is the picture menu for Loop & Pip. Families can pick a short story or the full episode. The first screen uses local pictures. Only picking a story creates a YouTube privacy-enhanced player. Closing it stops playback. The menu never starts the next episode.
+
+## Add a story
+
+1. Add a 16∶9 WebP poster to [docs/art](docs/art) at 960 × 540 pixels or larger. Choose a short filename with lowercase letters, numbers and hyphens.
+2. Add one entry to [docs/episodes.json](docs/episodes.json) in display order. Use the filename without its extension for the slug.
+3. Replace each available length’s `null` with its own quoted 11-character YouTube ID. Keep any initial dash or underscore. A missing length displays “Coming soon”. It never substitutes a longer movie.
+4. Run `node --test`. Preview the site with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`, then visit [the local menu](http://127.0.0.1:8000/). Check both durations, the Stories button, and the direct link.
+5. GitHub Pages serves `/docs` on `main`. After publishing, check the live site while signed out of YouTube. The site uses relative links so it also works under a project path.
+
+```json
+{
+  "slug": "example-story",
+  "title": "Example Story",
+  "videos": { "5": null, "10": null }
+}
+```
+
+## Publishing notes
+
+The catalog, art and linked videos are accessible to visitors. Unlisted links can be copied and shared. The page requests that search engines skip indexing it. Keep movies, project files, credentials and private review material outside this repository. Switching an existing upload from unlisted to public keeps its ID.
+
+Check the audience settings in YouTube Studio and the [child-directed designation](https://support.google.com/webmasters/answer/3221080) for this site's exact URL prefix. [YouTube’s embedding guidance](https://support.google.com/youtube/answer/171780) covers that step even when privacy-enhanced mode is used. Recheck the designation after a domain change.
+
+The site has no accounts, advertising scripts, analytics, external font requests or playback history. GitHub serves the pages and YouTube handles chosen videos under their respective policies.

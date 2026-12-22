@@ -1,0 +1,13 @@
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.blend*
+*.zip
+*.log
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
+__pycache__/

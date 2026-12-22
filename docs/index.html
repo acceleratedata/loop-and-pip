@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#73d9ff">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Pick a five- or ten-minute adventure with Loop, Pip and their friends. Count splashes, spot shapes and solve little problems together.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Loop &amp; Pip • Watch stories</title>
+<link rel="icon" type="image/png" href="art/icon.png">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="stories.js"></script>
+</head>
+<body>
+<svg class="clouds" viewBox="0 0 1400 400" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
+<defs><linearGradient id="puff" x2="0" y2="1"><stop stop-color="#fffef4"/><stop offset="1" stop-color="#ecfaff" stop-opacity=".82"/></linearGradient>
+<path id="air" d="M0,78a35,35 0 0,1 36,-35A56,56 0 0 1,143,49 Q174,38 182,66 C215,66 216,101 186,103 H30 Q0,103 0,78" fill="url(#puff)"/></defs>
+<use href="#air" transform="translate(-62 56)scale(1.45)"/><use href="#air" transform="translate(310 59)scale(.47)"/><use href="#air" transform="translate(1105 28)scale(.95)"/><use href="#air" transform="translate(1282 170)scale(1.18)"/>
+</svg>
+<svg class="land" viewBox="0 0 1440 325" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="turf" x2="0" y2="1"><stop stop-color="#b9e961"/><stop offset="1" stop-color="#68c753"/></linearGradient>
+<linearGradient id="way" x2="0" y2="1"><stop stop-color="#91b3ba"/><stop offset="1" stop-color="#799fb3"/></linearGradient>
+<g id="daisy" fill="#fffef0"><path d="M0,0q-5,-7 -11,-6q3,8 11,9q11,-1 12,-9q-8,0 -12,5" fill="#49a958"/>
+<path d="M0 0V-14" stroke="#47994c" stroke-width="3"/><g transform="translate(0 -13)"><circle r="5" cx="-5"/><circle r="5" cx="5"/><circle r="5" cy="-5"/><circle r="5" cy="5"/><circle r="4.2" fill="#ffc22b"/></g></g>
+</defs>
+<path fill="#76cf90" d="M0 69Q115 -51 284 98Q555 -16 831 130Q1113 -31 1218 98Q1350 -2 1440 31V325H0Z"/>
+<path fill="#7ed75f" d="M0 36Q124 20 310 169Q426 147 625 102Q823 62 1011 152Q1231 75 1440 90V325H0Z"/>
+<path fill="url(#turf)" d="M0 93 Q300 203 551 170T1030 159 Q1240 112 1440 126V325H0Z"/>
+<path d="M-12 262 C440 229 867 300 1453 217" fill="none" stroke="#fce1a0" stroke-width="77"/>
+<path d="M-12 262 C440 229 867 300 1453 217" fill="none" stroke="url(#way)" stroke-width="65"/>
+<path d="M-12 262 C440 229 867 300 1453 217" fill="none" stroke="#fffce2" stroke-width="6" stroke-dasharray="44 42"/>
+<use href="#daisy" transform="translate(84 207)scale(1.23)"/><use href="#daisy" transform="translate(116 215)scale(.78)"/>
+<use href="#daisy" transform="translate(1291 304)scale(1.35)"/><use href="#daisy" transform="translate(1337 284)scale(.88)"/>
+</svg>
+<main>
+<h1><img src="art/loop-and-pip.png" alt="Loop &amp; Pip"></h1>
+<div role="radiogroup" aria-label="Story length" class="choices">
+<input class="sr" type="radio" id="five" name="length" value="5">
+<label for="five"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 L12 12 17 6 A8 8 0 0 0 12 4" fill="#71d6cb" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>5 minutes</label>
+<input class="sr" type="radio" id="ten" name="length" value="10" checked>
+<label for="ten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 L12 12 19 8 A8 8 0 0 0 12 4" fill="#71d6cb" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>10 minutes</label>
+</div>
+<section class="episodes" aria-label="Choose a story" aria-busy="true"></section>
+<p id="notice" hidden role="status"></p>
+<p class="sr" id="summary" aria-live="polite"></p>
+<noscript>Turn on JavaScript to use the story picker.</noscript>
+</main>
+<template id="card">
+  <a class="story">
+    <span class="picture"><img class="poster" width="960" height="540" alt=""><span class="soon" hidden>Coming soon</span></span>
+    <span class="label">
+      <span class="name"></span>
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 6.8Q4 2 8.1 4.1L26 14Q29.4 16 26 18L8.1 27.9Q4 30 4 25.2Z" fill="currentColor"/></svg></span>
+    </span>
+  </a>
+</template>
+<dialog aria-labelledby="title">
+<nav>
+  <button id="close" type="button" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L4 12L11 19M5 12H21"/></svg>Stories</button>
+  <strong id="title"></strong>
+  <a id="direct" target="_blank" rel="noopener">Watch on YouTube <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M7 6h11v11"/></svg></a>
+</nav>
+<div id="screen"></div>
+</dialog>
+</body>
+</html>
