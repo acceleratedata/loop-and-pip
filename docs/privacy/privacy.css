@@ -1,0 +1,41 @@
+* { box-sizing: border-box }
+html { color: #103f5e; background: #d9f9ff; font: 112.5%/1.55 "Segoe UI", system-ui, sans-serif }
+body {
+  margin: 0;
+  padding: max(18px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background: linear-gradient(#63ceff, #d9f9ff 44rem) no-repeat;
+  overflow-wrap: anywhere;
+}
+header, main { width: min(100%, 44rem); margin-inline: auto }
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: clamp(18px, 3vw, 32px) }
+header img { width: min(54%, 17rem); height: auto; filter: drop-shadow(0 5px 0 #0573a42a) }
+a { color: #006379; font-weight: 650; text-underline-offset: .16em }
+a:hover { color: #003e59; text-decoration-thickness: .15em }
+a:focus-visible { outline: 3px solid #064063; outline-offset: 4px }
+.back {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 7px clamp(12px,3vw,20px); border-radius: 40px;
+  font-size: 1rem; font-weight: 800; color: #063e62; background: #fffdf3;
+  text-decoration: none; box-shadow: 0 4px #28749b55;
+}
+.back:hover { background: #ffdf63 }
+main { padding: clamp(20px,5vw,56px); border-radius: clamp(21px,4vw,36px); background: #fffdf5; box-shadow: 0 6px #ede9d5, 0 14px 32px #107ca32a }
+h1, h2 { margin: 0; color: #063e62; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance }
+h1 { font-size: clamp(1.7rem,5vw,2.4rem); font-weight: 850 }
+h2 { margin-top: 1.5em; font-size: clamp(1.28rem,3.5vw,1.55rem); font-weight: 800 }
+p { margin: .75em 0 0 }
+.date { color: #44627a; font-size: .88rem; margin-top: .5em }
+.lead { border-left: 5px solid #00ab99; padding-left: .85em; font-size: 1.1rem; font-weight: 650; line-height: 1.42; margin-block: 1.2em }
+#contact { margin-top: 2rem; padding-top: 1.75rem; border-top: 3px solid #b4e8df; scroll-margin-top: 12px }
+#contact h2 { margin: 0 }
+address { margin-top: 1em; font-style: normal; line-height: 1.7 }
+.end { margin-top: 1.8em }
+@media (max-width: 480px) { html { font-size: 100% } }
+@media print {
+  html { color: black; font-size: 11pt }
+  body, main { background: white; padding: 0; box-shadow: none }
+  main { width: auto }
+  header, .end { display: none }
+  h2 { break-after: avoid }
+  address { break-inside: avoid }
+}

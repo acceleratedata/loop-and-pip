@@ -1,6 +1,6 @@
 # Loop & Pip
 
-[Watch stories](https://acceleratedata.github.io/loop-and-pip/) · [Episode catalog](docs/episodes.json)
+[Watch stories](https://loopandpip.com/) · [Episode catalog](docs/episodes.json) · [Privacy policy for parents](https://loopandpip.com/privacy/)
 
 This little website is the picture menu for Loop & Pip. Families can pick a short story or the full episode. The first screen uses local pictures. Only picking a story creates a YouTube privacy-enhanced player. Closing it stops playback. The menu never starts the next episode.
 
@@ -27,3 +27,5 @@ The catalog, art and linked videos are accessible to visitors. Unlisted links ca
 Check the audience settings in YouTube Studio and the [child-directed designation](https://support.google.com/webmasters/answer/3221080) for this site's exact URL prefix. [YouTube’s embedding guidance](https://support.google.com/youtube/answer/171780) covers that step even when privacy-enhanced mode is used. Recheck the designation after a domain change.
 
 The site has no accounts, advertising scripts, analytics, external font requests or playback history. GitHub serves the pages and YouTube handles chosen videos under their respective policies.
+
+Keep the [parent notice](docs/privacy/index.html) reachable from the story menu with JavaScript disabled. Revisit its wording and date if the host, player, storage, tracking, forms or contact details change. Before publishing, check in a clean browser that the menu and notice load only site assets and that YouTube connects after a story is selected. Keep the custom domain in [docs/CNAME](docs/CNAME).
