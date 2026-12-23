@@ -2,7 +2,7 @@
 
 [Watch stories](https://loopandpip.com/) · [Episode catalog](docs/episodes.json) · [Privacy policy for parents](https://loopandpip.com/privacy/)
 
-This little website is the picture menu for Loop & Pip. Families can pick a short story or the full episode. The first screen uses local pictures. Only picking a story creates a YouTube privacy-enhanced player. Closing it stops playback. The menu never starts the next episode.
+This little website is the picture menu for Loop & Pip. Families can pick a short story or the full episode. The first screen uses local pictures. Only picking a story creates a YouTube privacy-enhanced player. **For parents** opens a local dialog. The subscription link opens @LoopAndPip on YouTube in a new tab. Closing it stops playback. The menu never starts the next episode.
 
 ## Add a story
 
@@ -35,4 +35,4 @@ Check the audience settings in YouTube Studio and the [child-directed designatio
 
 The site has no accounts, advertising scripts, analytics, external font requests or playback history. GitHub serves the pages and YouTube handles chosen videos under their respective policies.
 
-Keep the [parent notice](docs/privacy/index.html) reachable from the story menu with JavaScript disabled. Revisit its wording and date if the host, player, storage, tracking, forms or contact details change. Before publishing, check in a clean browser that the menu and notice load only site assets and that YouTube connects after a story is selected. Keep the custom domain in [docs/CNAME](docs/CNAME).
+Keep the [parent notice](docs/privacy/index.html) reachable from the story menu with JavaScript disabled. Revisit its wording and date if the host, player, storage, tracking, forms or contact details change. Before publishing, check in a clean browser that the menu and notice load only site assets and that YouTube connects only after a story or external YouTube link is selected. Keep the custom domain in [docs/CNAME](docs/CNAME).

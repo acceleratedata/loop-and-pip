@@ -95,3 +95,15 @@ test('Mountain labels handle daylight saving and countdowns end on the last seco
   assert.equal(countdown(3600000), '1h 0m 0s')
   assert.equal(countdown(86400000), '1d 0h 0m')
 })
+
+test('the subscription link stays inside the separate parent dialog', () => {
+  const menu = read('index.html').toString()
+  const panel = menu.match(/<dialog id="parents"[^]*?<\/dialog>/)?.[0]
+  assert.ok(panel)
+  assert.match(menu, /aria-controls="parents"/)
+  assert.match(panel, /href="https:\/\/www\.youtube\.com\/@LoopAndPip\?sub_confirmation=1" target="_blank" rel="noopener noreferrer"/)
+  assert.match(panel, /href="privacy\/"/)
+  assert.doesNotMatch(menu.replace(panel, ''), /sub_confirmation|youtube\.com\/@/)
+  assert.doesNotMatch(panel, /<(iframe|script|form)\b/i)
+  assert.match(read('privacy/index.html').toString(), /Subscribe on YouTube/)
+})

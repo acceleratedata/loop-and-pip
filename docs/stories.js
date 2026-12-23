@@ -3,12 +3,18 @@ import { availability, countdown, releaseLabel } from './releases.js'
 const grid = document.querySelector('.episodes')
 const choices = document.querySelector('.choices')
 const card = document.querySelector('#card')
-const player = document.querySelector('dialog')
+const player = document.querySelector('#player')
+const parents = document.querySelector('#parents')
+const family = document.querySelector('.family')
 const screen = document.querySelector('#screen')
 const heading = document.querySelector('#title')
 const direct = document.querySelector('#direct')
 const close = document.querySelector('#close')
 const duration = () => choices.querySelector(':checked').value
+
+family.addEventListener('click', () => parents.showModal())
+parents.querySelector('.dismiss').addEventListener('click', () => parents.close())
+family.hidden = false
 
 let now = Date.now
 let timer
