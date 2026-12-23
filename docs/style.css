@@ -169,3 +169,33 @@ footer a:hover{background:#fff1b8}
   .episodes{row-gap:12px}
   h1{width:min(75%,30svh)}
 }
+
+/* A locked story keeps its art and release time, with no play control. */
+.details{display:grid;gap:3px;min-width:0}
+.story time{font-size:clamp(12px,min(1.15vw,1.94svh),22px);font-weight:700;color:#235b77;line-height:1.2}
+.countdown:not([hidden]){position:absolute;left:3.5%;bottom:6%;display:inline-flex;align-items:center;
+  gap:.4em;padding:.35em .72em;border-radius:2em;background:#063e62;color:var(--milk);
+  font-size:clamp(11px,4.8cqw,22px);font-weight:800;line-height:1.25;
+  font-variant-numeric:tabular-nums;box-shadow:0 2px 5px #0020394a}
+.countdown svg{width:1.17em;height:1.17em;color:var(--gold)}
+.story:has(time:not([hidden])) .name{max-width:none}
+@media (orientation:portrait){
+  .story time{font-size:clamp(11px,3vw,17px)}
+  .countdown:not([hidden]){gap:.3em;padding:.33em .52em}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .story time{font-size:11px}
+  .countdown:not([hidden]){padding:.25em .55em}
+  .details{gap:2px}
+}
+
+.picture{container-type:inline-size}
+.remaining::before{content:'Unlocks in '}
+@container (max-width:239px){
+  .remaining::before{content:'In '}
+  .countdown:not([hidden]){font-size:clamp(10px,7.3cqw,14px)}
+}
+@media (orientation:portrait) and (min-width:336px) {
+  .story:has(time:not([hidden])) .label{align-items:stretch}
+  .story:has(time:not([hidden])) .details{align-content:space-between}
+}

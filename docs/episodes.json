@@ -2,31 +2,37 @@
   {
     "slug": "pond",
     "title": "Three Little Splashes",
+    "releaseAt": "2026-12-25T09:00:00-07:00",
     "videos": { "5": "-rzq9zFjoUs", "10": "_UgPqBSYVgs" }
   },
   {
     "slug": "rail",
     "title": "The Shape Parade",
+    "releaseAt": "2027-01-01T09:00:00-07:00",
     "videos": { "5": "JJNWv_8eZjc", "10": "YPrF3kJOlYQ" }
   },
   {
     "slug": "bridge",
     "title": "The Picnic Bridge",
+    "releaseAt": "2027-01-08T09:00:00-07:00",
     "videos": { "5": "jS9mJHZErgE", "10": "YOEUxDaZFEw" }
   },
   {
     "slug": "wash",
     "title": "The Tickly Truck Wash",
+    "releaseAt": "2027-01-15T09:00:00-07:00",
     "videos": { "5": "BDWCqizMg2Y", "10": "Gi02PEJQcRk" }
   },
   {
     "slug": "farm",
     "title": "The Pumpkin Wagon",
+    "releaseAt": "2027-01-22T09:00:00-07:00",
     "videos": { "5": "HcdeGEEZKf4", "10": "sVKV8hZILf8" }
   },
   {
     "slug": "breeze",
     "title": "Puff Makes a Breeze",
+    "releaseAt": "2027-01-29T09:00:00-07:00",
     "videos": { "5": "pW53Pe2Ofo0", "10": "VGd-CX90mfI" }
   }
 ]

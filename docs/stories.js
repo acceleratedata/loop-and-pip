@@ -1,3 +1,5 @@
+import { availability, countdown, releaseLabel } from './releases.js'
+
 const grid = document.querySelector('.episodes')
 const choices = document.querySelector('.choices')
 const card = document.querySelector('#card')
@@ -8,30 +10,50 @@ const direct = document.querySelector('#direct')
 const close = document.querySelector('#close')
 const duration = () => choices.querySelector(':checked').value
 
-// A missing edition is never replaced with a different length.
+let now = Date.now
+let timer
+
+function enable(view, id, label) {
+  view.removeAttribute('role')
+  view.querySelector('.countdown').hidden = true
+  view.querySelector('time').hidden = true
+  view.href = 'https://youtu.be/' + id
+  view.setAttribute('aria-label', 'Play ' + label)
+  view.setAttribute('aria-haspopup', 'dialog')
+  view.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return
+    event.preventDefault()
+    view.focus({ preventScroll: true })
+    play(id, label, view.href)
+  })
+}
+
+// Update only the counters. Keep focus and any open player intact at release.
 function draw(episodes) {
+  clearTimeout(timer)
   const minutes = duration()
   const cards = document.createDocumentFragment()
-  let available = 0
+  const pending = new Set()
+  const start = now()
   for (const [index, episode] of episodes.entries()) {
     const view = card.content.firstElementChild.cloneNode(true)
     const poster = view.querySelector('img')
     poster.src = 'art/' + episode.slug + '.webp'
     if (index >= 6) poster.loading = 'lazy'
     view.querySelector('.name').textContent = episode.title
-    const id = episode.videos[minutes]
     const label = episode.title + ' · ' + minutes + ' minutes'
-    if (id) {
-      available++
-      view.href = 'https://youtu.be/' + id
-      view.setAttribute('aria-label', 'Play ' + label)
-      view.setAttribute('aria-haspopup', 'dialog')
-      view.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return
-        event.preventDefault()
-        view.focus({ preventScroll: true })
-        play(id, label, view.href)
-      })
+    const edition = availability(episode, minutes, start)
+    if (edition.state === 'open') {
+      enable(view, edition.id, label)
+    } else if (edition.state === 'locked') {
+      const date = view.querySelector('time')
+      date.dateTime = episode.releaseAt
+      date.textContent = releaseLabel(edition.at)
+      date.hidden = false
+      view.setAttribute('role', 'group')
+      view.setAttribute('aria-label', label + ' · Locked until ' + date.textContent)
+      view.querySelector('.countdown').hidden = false
+      pending.add({view, label, episode, at: edition.at, remaining: view.querySelector('.remaining')})
     } else {
       view.querySelector('.soon').hidden = false
       view.setAttribute('role', 'group')
@@ -41,8 +63,30 @@ function draw(episodes) {
   }
   grid.replaceChildren(cards)
   grid.setAttribute('aria-busy', 'false')
-  document.querySelector('#summary').textContent =
-    available + ' stories available at ' + minutes + ' minutes.'
+  function announce() {
+    const n = grid.querySelectorAll('a[href]').length
+    document.querySelector('#summary').textContent =
+      n + (n === 1 ? ' story' : ' stories') + ' available at ' + minutes + ' minutes.'
+  }
+  function tick() {
+    const current = now()
+    let delay = 60000
+    for (const item of pending) {
+      const left = item.at - current
+      if (left <= 0) {
+        enable(item.view, item.episode.videos[minutes], item.label)
+        pending.delete(item)
+        announce()
+      } else {
+        const text = countdown(left)
+        if (item.remaining.textContent !== text) item.remaining.textContent = text
+        delay = Math.min(delay, left, left <= 86400000 ? 1000 : 60000)
+      }
+    }
+    if (pending.size) timer = setTimeout(tick, delay)
+  }
+  announce()
+  tick()
 }
 
 // No remote thumbnails, YouTube scripts or player connections on the shelf.
@@ -104,8 +148,15 @@ grid.addEventListener('keydown', event => {
 })
 
 async function load() {
-  const response = await fetch('./episodes.json', { cache: 'no-cache' })
+  const response = await fetch('./episodes.json', { cache: 'no-store' })
   if (!response.ok) throw Error('Could not load stories')
+  // Anchor to GitHub Pages' response clock, even if the device clock is off.
+  const served = Date.parse(response.headers.get('Date'))
+  const received = performance.now()
+  if (Number.isFinite(served)) {
+    // Pages sends a current Date even for CDN hits. Age describes cached content.
+    now = () => served + (performance.now() - received)
+  }
   const episodes = await response.json()
   if (!Array.isArray(episodes) || !episodes.length || episodes.some(episode =>
     !/^[a-z0-9-]+$/.test(episode.slug) || !episode.title ||
@@ -114,6 +165,7 @@ async function load() {
   )) throw Error('Check the episode list')
   choices.addEventListener('change', () => draw(episodes))
   draw(episodes)
+  window.addEventListener('pageshow', event => { if (event.persisted) draw(episodes) })
 }
 load().catch(() => {
   grid.setAttribute('aria-busy', 'false')

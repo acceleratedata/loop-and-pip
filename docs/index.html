@@ -11,8 +11,8 @@
 <title>Loop &amp; Pip • Watch stories</title>
 <link rel="icon" type="image/png" href="art/icon.png">
 <link rel="apple-touch-icon" href="art/icon.png">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="stories.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="stories.js?v=2"></script>
 </head>
 <body>
 <svg class="clouds" viewBox="0 0 1400 400" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
@@ -60,9 +60,14 @@
 </footer>
 <template id="card">
   <a class="story">
-    <span class="picture"><img class="poster" width="960" height="540" alt=""><span class="soon" hidden>Coming soon</span></span>
+    <span class="picture"><img class="poster" width="960" height="540" alt=""><span class="soon" hidden>Coming soon</span>
+      <span class="countdown" hidden aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="3"/><rect x="2" y="10" width="20" height="13" rx="4" fill="currentColor"/><path d="M12 15v3" stroke="#063e62" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="remaining"></span>
+      </span>
+    </span>
     <span class="label">
-      <span class="name"></span>
+      <span class="details"><span class="name"></span><time hidden></time></span>
       <span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 6.8Q4 2 8.1 4.1L26 14Q29.4 16 26 18L8.1 27.9Q4 30 4 25.2Z" fill="currentColor"/></svg></span>
     </span>
   </a>

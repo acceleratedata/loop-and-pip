@@ -1,3 +1,4 @@
+import { availability, countdown, releaseLabel } from './docs/releases.js'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
@@ -57,4 +58,40 @@ test('parents can read the policy without JavaScript or loading a video player',
     const asset = new URL(tag[1], new URL('privacy/', site))
     assert.ok(asset.href.startsWith(site.href) && readFileSync(asset).length)
   }
+})
+
+test('the first six YouTube Fridays open both editions at 9 AM Mountain', () => {
+  const dates = ['2026-12-25','2027-01-01','2027-01-08','2027-01-15','2027-01-22','2027-01-29']
+  for (const [i, date] of dates.entries()) {
+    const at = Date.parse(date + 'T16:00:00Z')
+    assert.equal(Date.parse(stories[i].releaseAt), at)
+    assert.match(releaseLabel(at), /^Fri, .* · 9 AM MT$/)
+    for (const length of ['5', '10']) {
+      assert.deepEqual(availability(stories[i], length, at - 1), {state:'locked', at})
+      assert.deepEqual(availability(stories[i], length, at), {state:'open', id:stories[i].videos[length]})
+      assert.equal(availability(stories[i], length, at + 1).state, 'open')
+    }
+  }
+})
+
+test('a missing video or release cannot accidentally open an episode', () => {
+  const episode = {...stories[0], videos: {...stories[0].videos, 5:null}}
+  assert.equal(availability(episode, '5', Infinity).state, 'soon')
+  assert.equal(availability(episode, '10', Infinity).state, 'open')
+  for (const releaseAt of [null, undefined, 'bad date']) {
+    assert.equal(availability({...episode, releaseAt}, '10', Infinity).state, 'soon')
+  }
+  for (const {releaseAt} of stories) {
+    if (releaseAt === null) continue
+    assert.match(releaseAt, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/)
+    assert.ok(Number.isFinite(Date.parse(releaseAt)))
+  }
+})
+
+test('Mountain labels handle daylight saving and countdowns end on the last second', () => {
+  assert.equal(releaseLabel(Date.parse('2027-06-04T15:00:00Z')), 'Fri, Jun 4 · 9 AM MT')
+  assert.equal(countdown(1), '1s')
+  assert.equal(countdown(60000), '1m 0s')
+  assert.equal(countdown(3600000), '1h 0m 0s')
+  assert.equal(countdown(86400000), '1d 0h 0m')
 })

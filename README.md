@@ -16,9 +16,16 @@ This little website is the picture menu for Loop & Pip. Families can pick a shor
 {
   "slug": "example-story",
   "title": "Example Story",
+  "releaseAt": "2027-02-05T09:00:00-07:00",
   "videos": { "5": null, "10": null }
 }
 ```
+
+## Release times
+
+Set `releaseAt` for both lengths to the YouTube Studio release instant. Include the UTC offset for Denver on that date (−07:00 in standard time, −06:00 in daylight time). Use `null` for an unscheduled story. The site displays Mountain time wherever a family watches. Both lengths follow the same date, but a missing upload stays unavailable. Test the releases with `node --test`.
+
+The countdown uses the time on the catalog response when available. The page enables the link at release without a refresh. This is a menu control. The static catalog still contains video IDs. Set visibility in YouTube Studio to enforce an embargo on the videos themselves. The site does not change or query YouTube's publishing schedule.
 
 ## Publishing notes
 
