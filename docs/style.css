@@ -237,3 +237,12 @@ h1{width:min(95%,38svh,390px)}
 }
 @media (orientation:landscape) and (max-width:740px){h1{width:175px}.choices{position:static}}
 @media (max-width:350px){.family{padding:0 9px}#parents .external{display:none}}
+
+/* The game sits beside the parents' link, big enough for small fingers. */
+footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px}
+footer a.game{display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:4px 22px 4px 6px;border-radius:40px;color:#fffef5;background:linear-gradient(#ff815c,#e8362f);box-shadow:inset 0 3px 0 #ffba84,0 5px 0 #b32833,0 10px 18px #16605a40;font-size:clamp(17px,1.5vw,22px);font-weight:900;text-decoration:none;white-space:nowrap}
+footer a.game img{width:44px;height:44px;border-radius:50%;border:3px solid var(--milk)}
+footer a.game:hover{filter:brightness(1.06)}footer a.game:active{transform:translateY(3px)}
+body{--footer-space:calc(74px + env(safe-area-inset-bottom,0px))}
+@media (orientation:portrait) and (max-width:480px){footer{flex-wrap:nowrap;gap:7px;padding-inline:8px}footer a{font-size:12.5px;padding:6px 10px;gap:4px}footer a.game{font-size:16px;padding:4px 14px 4px 5px;gap:6px}}
+@media (orientation:landscape) and (max-height:610px){footer a.game{min-height:44px;font-size:15px}footer a.game img{width:34px;height:34px}footer a{font-size:13px}}

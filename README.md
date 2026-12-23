@@ -27,6 +27,10 @@ Set `releaseAt` for both lengths to the YouTube Studio release instant. Include 
 
 The countdown uses the time on the catalog response when available. The page enables the link at release without a refresh. This is a menu control. The static catalog still contains video IDs. Set visibility in YouTube Studio to enforce an embargo on the videos themselves. The site does not change or query YouTube's publishing schedule.
 
+## The game
+
+[Play Loop & Pip](https://loopandpip.com/play/) is a finished build kept in [docs/play](docs/play). Its source is a separate project. To update it, build that project with `vite build --base=./`, replace the whole `docs/play` folder and run `node --test`. The game has no accounts, saves, analytics or outside requests.
+
 ## Publishing notes
 
 The catalog, art and linked videos are accessible to visitors. Unlisted links can be copied and shared. The page requests that search engines skip indexing it. Keep movies, project files, credentials and private review material outside this repository. Switching an existing upload from unlisted to public keeps its ID.

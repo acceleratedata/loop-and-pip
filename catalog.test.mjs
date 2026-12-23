@@ -35,7 +35,9 @@ test('page assets are present and no movies are hosted here', () => {
   for (const file of readdirSync(site, {recursive: true, withFileTypes: true})) {
     if (!file.isFile()) continue
     if (file.name === 'CNAME') continue
-    assert.match(file.name, /^(?:\.nojekyll|[\w-]+\.(?:html|css|js|json|png|webp))$/)
+    // The game under play/ also carries its models, light picture and sounds. Movies stay out everywhere.
+    const game = /[\\/]docs[\\/]play(?:[\\/]|$)/.test(file.parentPath)
+    assert.match(file.name, game ? /^[\w-]+\.(?:html|css|js|json|png|webp|glb|hdr|mp3)$/ : /^(?:\.nojekyll|[\w-]+\.(?:html|css|js|json|png|webp))$/)
   }
   for (const asset of ['art/loop-and-pip.png','art/icon.png','stories.js','style.css']) {
     assert.ok(read(asset).length)
@@ -106,4 +108,15 @@ test('the subscription link stays inside the separate parent dialog', () => {
   assert.doesNotMatch(menu.replace(panel, ''), /sub_confirmation|youtube\.com\/@/)
   assert.doesNotMatch(panel, /<(iframe|script|form)\b/i)
   assert.match(read('privacy/index.html').toString(), /Subscribe on YouTube/)
+})
+
+test('the game is linked from the menu and loads only its own files', () => {
+  assert.match(read('index.html').toString(), /<a class="game" href="play\/">/)
+  const page = read('play/index.html').toString()
+  assert.match(page, /default-src 'self'/)
+  assert.match(page, /name="robots" content="noindex/)
+  for (const tag of page.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    assert.ok(!/^(?:https?:)?\/|^\/\//.test(tag[1]), 'Not a relative link: ' + tag[1])
+    assert.ok(read('play/' + tag[1]).length)
+  }
 })
