@@ -11,8 +11,8 @@
 <title>Loop &amp; Pip • Watch stories</title>
 <link rel="icon" type="image/png" href="art/icon.png">
 <link rel="apple-touch-icon" href="art/icon.png">
-<link rel="stylesheet" href="style.css?v=4">
-<script type="module" src="stories.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script type="module" src="stories.js?v=4"></script>
 </head>
 <body>
 <svg class="clouds" viewBox="0 0 1400 400" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
@@ -38,25 +38,35 @@
 </svg>
 <main>
 <h1><img src="art/loop-and-pip.png" alt="Loop &amp; Pip"></h1>
-<div role="radiogroup" aria-label="Story length" class="choices">
-<input class="sr" type="radio" id="five" name="length" value="5">
-<label for="five"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf3" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 V12 L16 5.07 A8 8 0 0 0 12 4" fill="#05bba9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>5 minutes</label>
-<input class="sr" type="radio" id="ten" name="length" value="10" checked>
-<label for="ten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf3" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 V12 L18.93 8 A8 8 0 0 0 12 4" fill="#05bba9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>10 minutes</label>
-</div>
 <button type="button" class="family" aria-haspopup="dialog" aria-controls="parents" hidden>
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2 3.5 5.5v6c0 4.2 3.5 8.4 8.5 10.5 5-2.1 8.5-6.3 8.5-10.5v-6Z" fill="#93f1df"/>
       <path d="m8.5 12 2.4 2.4 4.8-5"/>
     </svg> For parents
 </button>
+<div class="board">
+<a class="story game" href="play/" aria-label="Play the Loop &amp; Pip game">
+  <span class="picture"><picture><source media="(orientation:landscape)" srcset="art/game-tall.webp"><img class="poster" src="art/game-wide.webp" alt=""></picture><span class="now" aria-hidden="true">Play now</span></span>
+  <span class="label">
+    <span class="details"><span class="name">The Game</span><span class="about">Drive, splash and explore the island</span></span>
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 6.8Q4 2 8.1 4.1L26 14Q29.4 16 26 18L8.1 27.9Q4 30 4 25.2Z" fill="currentColor"/></svg></span>
+  </span>
+</a>
+<div class="stories">
+<div role="radiogroup" aria-label="Story length, for the stories below" class="choices">
+<input class="sr" type="radio" id="five" name="length" value="5">
+<label for="five"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf3" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 V12 L16 5.07 A8 8 0 0 0 12 4" fill="#05bba9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>5 minutes</label>
+<input class="sr" type="radio" id="ten" name="length" value="10" checked>
+<label for="ten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf3" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 V12 L18.93 8 A8 8 0 0 0 12 4" fill="#05bba9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>10 minutes</label>
+</div>
 <section class="episodes" aria-label="Choose a story" aria-busy="true"></section>
+</div>
+</div>
 <p id="notice" hidden role="status"></p>
 <p class="sr" id="summary" aria-live="polite"></p>
 <noscript>Turn on JavaScript to use the story picker.</noscript>
 </main>
 <footer>
-  <a class="game" href="play/"><img src="play/icons/pip.png" alt="" width="44" height="44">Play the game</a>
   <a href="privacy/">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2 3.5 5.5v6c0 4.2 3.5 8.4 8.5 10.5 5-2.1 8.5-6.3 8.5-10.5v-6Z" fill="#93f1df"/>

@@ -111,7 +111,7 @@ test('the subscription link stays inside the separate parent dialog', () => {
 })
 
 test('the game is linked from the menu and loads only its own files', () => {
-  assert.match(read('index.html').toString(), /<a class="game" href="play\/">/)
+  assert.match(read('index.html').toString(), /<a class="story game" href="play\/"/)
   const page = read('play/index.html').toString()
   assert.match(page, /default-src 'self'/)
   assert.match(page, /name="robots" content="noindex/)

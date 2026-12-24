@@ -34,6 +34,15 @@ function enable(view, id, label) {
   })
 }
 
+// A child taps a locked story too. Let the lock wiggle, so the tap is answered.
+function nudge(event) {
+  const view = event.currentTarget
+  if (view.hasAttribute('href')) return
+  view.classList.remove('nudge')
+  void view.offsetWidth
+  view.classList.add('nudge')
+}
+
 // Update only the counters. Keep focus and any open player intact at release.
 function draw(episodes) {
   clearTimeout(timer)
@@ -56,6 +65,7 @@ function draw(episodes) {
       date.dateTime = episode.releaseAt
       date.textContent = releaseLabel(edition.at)
       date.hidden = false
+      view.addEventListener('click', nudge)
       view.setAttribute('role', 'group')
       view.setAttribute('aria-label', label + ' · Locked until ' + date.textContent)
       view.querySelector('.countdown').hidden = false
