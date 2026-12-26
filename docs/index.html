@@ -5,87 +5,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#73d9ff">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="Pick a five- or ten-minute adventure with Loop, Pip and their friends. Count splashes, spot shapes and solve little problems together.">
+<meta name="description" content="Drive Pip around the island or watch a five- or ten-minute story with Loop, Pip and the ducks. New stories on Fridays.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Loop &amp; Pip • Watch stories</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Loop &amp; Pip • Watch stories and play</title>
 <link rel="icon" type="image/png" href="art/icon.png">
 <link rel="apple-touch-icon" href="art/icon.png">
-<link rel="stylesheet" href="style.css?v=5">
-<script type="module" src="stories.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script type="module" src="stories.js?v=5"></script>
 </head>
 <body>
-<svg class="clouds" viewBox="0 0 1400 400" aria-hidden="true" preserveAspectRatio="xMidYMin slice">
-<defs><linearGradient id="puff" x2="0" y2="1"><stop stop-color="#fffef4"/><stop offset="1" stop-color="#ecfaff" stop-opacity=".82"/></linearGradient>
-<path id="air" d="M0,78a35,35 0 0,1 36,-35A56,56 0 0 1,143,49 Q174,38 182,66 C215,66 216,101 186,103 H30 Q0,103 0,78" fill="url(#puff)"/></defs>
-<use href="#air" transform="translate(-62 56)scale(1.45)"/><use href="#air" transform="translate(310 59)scale(.47)"/><use href="#air" transform="translate(1105 28)scale(.95)"/><use href="#air" transform="translate(1282 170)scale(1.18)"/>
-</svg>
-<svg class="land" viewBox="0 0 1440 325" preserveAspectRatio="none" aria-hidden="true">
-<defs>
-<linearGradient id="turf" x2="0" y2="1"><stop stop-color="#b9e961"/><stop offset="1" stop-color="#68c753"/></linearGradient>
-<linearGradient id="way" x2="0" y2="1"><stop stop-color="#91b3ba"/><stop offset="1" stop-color="#799fb3"/></linearGradient>
-<g id="daisy" fill="#fffef0"><path d="M0,0q-5,-7 -11,-6q3,8 11,9q11,-1 12,-9q-8,0 -12,5" fill="#49a958"/>
-<path d="M0 0V-14" stroke="#47994c" stroke-width="3"/><g transform="translate(0 -13)"><circle r="5" cx="-5"/><circle r="5" cx="5"/><circle r="5" cy="-5"/><circle r="5" cy="5"/><circle r="4.2" fill="#ffc22b"/></g></g>
-</defs>
-<path fill="#76cf90" d="M0 69Q115 -51 284 98Q555 -16 831 130Q1113 -31 1218 98Q1350 -2 1440 31V325H0Z"/>
-<path fill="#7ed75f" d="M0 36Q124 20 310 169Q426 147 625 102Q823 62 1011 152Q1231 75 1440 90V325H0Z"/>
-<path fill="url(#turf)" d="M0 93 Q300 203 551 170T1030 159 Q1240 112 1440 126V325H0Z"/>
-<path d="M-12 262 C440 229 867 300 1453 217" fill="none" stroke="#fce1a0" stroke-width="77"/>
-<path d="M-12 262 C440 229 867 300 1453 217" fill="none" stroke="url(#way)" stroke-width="65"/>
-<path d="M-12 262 C440 229 867 300 1453 217" fill="none" stroke="#fffce2" stroke-width="6" stroke-dasharray="44 42"/>
-<use href="#daisy" transform="translate(84 207)scale(1.23)"/><use href="#daisy" transform="translate(116 215)scale(.78)"/>
-<use href="#daisy" transform="translate(1291 304)scale(1.35)"/><use href="#daisy" transform="translate(1337 284)scale(.88)"/>
-</svg>
-<main>
-<h1><img src="art/loop-and-pip.png" alt="Loop &amp; Pip"></h1>
-<button type="button" class="family" aria-haspopup="dialog" aria-controls="parents" hidden>
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2 3.5 5.5v6c0 4.2 3.5 8.4 8.5 10.5 5-2.1 8.5-6.3 8.5-10.5v-6Z" fill="#93f1df"/>
-      <path d="m8.5 12 2.4 2.4 4.8-5"/>
-    </svg> For parents
-</button>
-<div class="board">
-<a class="story game" href="play/" aria-label="Play the Loop &amp; Pip game">
-  <span class="picture"><picture><source media="(orientation:landscape)" srcset="art/game-tall.webp"><img class="poster" src="art/game-wide.webp" alt=""></picture><span class="now" aria-hidden="true">Play now</span></span>
-  <span class="label">
-    <span class="details"><span class="name">The Game</span><span class="about">Drive, splash and explore the island</span></span>
-    <span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 6.8Q4 2 8.1 4.1L26 14Q29.4 16 26 18L8.1 27.9Q4 30 4 25.2Z" fill="currentColor"/></svg></span>
-  </span>
-</a>
-<div class="stories">
-<div role="radiogroup" aria-label="Story length, for the stories below" class="choices">
-<input class="sr" type="radio" id="five" name="length" value="5">
-<label for="five"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf3" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 V12 L16 5.07 A8 8 0 0 0 12 4" fill="#05bba9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>5 minutes</label>
-<input class="sr" type="radio" id="ten" name="length" value="10" checked>
-<label for="ten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf3" stroke="currentColor" stroke-width="2.3"/><path class="hand" d="M12 4 V12 L18.93 8 A8 8 0 0 0 12 4" fill="#05bba9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>10 minutes</label>
-</div>
-<section class="episodes" aria-label="Choose a story" aria-busy="true"></section>
-</div>
-</div>
-<p id="notice" hidden role="status"></p>
-<p class="sr" id="summary" aria-live="polite"></p>
-<noscript>Turn on JavaScript to use the story picker.</noscript>
-</main>
-<footer>
-  <a href="privacy/">
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2 3.5 5.5v6c0 4.2 3.5 8.4 8.5 10.5 5-2.1 8.5-6.3 8.5-10.5v-6Z" fill="#93f1df"/>
-      <path d="m8.5 12 2.4 2.4 4.8-5"/>
-    </svg>
-    Privacy policy for parents
-  </a>
-</footer>
-<template id="card">
-  <a class="story">
-    <span class="picture"><img class="poster" width="960" height="540" alt=""><span class="soon" hidden>Coming soon</span>
-      <span class="countdown" hidden aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="3"/><rect x="2" y="10" width="20" height="13" rx="4" fill="currentColor"/><path d="M12 15v3" stroke="#063e62" stroke-width="3" stroke-linecap="round"/></svg>
-        <span class="remaining"></span>
-      </span>
+<svg class="symbols" aria-hidden="true" width="0" height="0"><defs>
+  <g id="i-parents"><circle cx="10" cy="9" r="5"/><path d="M2 26v-3a8 8 0 0 1 16 0v3"/><circle cx="23" cy="13" r="4"/><path d="M20 19a7 7 0 0 1 10 6v1"/></g>
+  <g id="i-grid"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="12" height="12" rx="4"/><rect x="18" y="2" width="12" height="12" rx="4"/><rect x="2" y="18" width="12" height="12" rx="4"/><rect x="18" y="18" width="12" height="12" rx="4"/></g></g>
+  <g id="i-play"><path d="M8 6Q8 1 12 3.5L28 13.5Q31 16 28 18.5L12 28.5Q8 31 8 26Z" stroke="none" fill="currentColor"/></g>
+  <g id="i-back"><path d="M18 5 6 16l12 11M6 16h22" stroke-width="4"/></g>
+  <g id="i-prev"><path d="M21 6 11 16l10 10" stroke-width="5"/></g>
+  <g id="i-next"><path d="m11 6 10 10-10 10" stroke-width="5"/></g>
+  <g id="i-wheel"><circle cx="16" cy="16" r="13" stroke-width="4"/><path d="M4 13Q16 10 28 13M5 14Q15 16 14 28M27 14Q17 16 18 28" stroke-width="3"/><circle cx="16" cy="15" r="3" fill="currentColor"/></g>
+  <g id="i-tv"><rect x="2" y="8" width="28" height="21" rx="6" fill="#00b3ac" stroke-width="2.4"/><path d="M11 2l5 6 5-6"/><path d="M12 13q0-2 2-1l8 5q2 1.5 0 3l-8 5q-2 1-2-1Z" fill="white" stroke="none"/></g>
+  <g id="i-clock"><circle cx="16" cy="16" r="12.5"/><path d="M16 8v8l6 3"/></g>
+  <g id="i-lock"><rect x="5" y="13" width="22" height="16" rx="4" fill="#ffc82d"/><path d="M9 13V9a7 7 0 0 1 14 0v4M16 19v4"/></g>
+  <g id="i-d"><g stroke-width="1.5"><path fill="#ffd233" d="M14 14C7 10 3 16 2 12Q0 30 16 29C25 29 29 22 24 17A8 8 0 1 0 14 14Z"/><path fill="#ff8726" d="M23 11l8 2q-1 4-8 3Z"/><circle fill="currentColor" cx="20" cy="9" r="1.2"/><path d="M7 19q1 6 8 3" stroke="#e88a15" stroke-width="2.5"/></g></g>
+  <g id="i-t"><g stroke-width="1.8"><rect x="2" y="10" width="15" height="13" rx="2" fill="#00bcb1"/><path d="M17 6h8l5 10v7H17Z" fill="#ff6751"/><path d="M20 9h4l3 6h-7Z" stroke="none" fill="#fff"/><circle cx="8" cy="24" r="4" fill="white" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="white" stroke-width="3"/></g></g>
+  <g id="i-w"><path d="M16 2C12 9 5 14 5 20a11 11 0 0 0 22 0C27 13 19 6 16 2Z" fill="#35bfff" stroke-width="1.8"/><path d="M11 19q-1 4 3 6" stroke="white"/></g>
+  <g id="i-s"><g stroke-width="1.7"><path d="M4 18 14 2l10 16Z" fill="#ffcd2a"/><circle cx="10" cy="21" r="8" fill="#ff684a"/><rect x="16" y="14" width="14" height="14" rx="3" fill="#40c6f6"/></g></g>
+</defs></svg>
+<div class="hero">
+  <header class="wrap">
+    <h1><img src="art/loop-and-pip.png" alt="Loop &amp; Pip" width="1445" height="301"></h1>
+    <button class="bubble family" aria-haspopup="dialog" aria-controls="parents" hidden><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-parents"/></svg> For parents</button>
+  </header>
+  <a class="story game" href="play/" aria-label="Play the Loop and Pip game">
+    <img class="island" src="art/island.webp" width="2112" height="960" alt="" fetchpriority="high">
+    <span class="call">
+      <img class="word" src="art/title-game.webp" width="760" height="210" alt="The Game">
+      <span class="invite">Drive Pip and explore the island!</span>
+      <span class="gold"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-wheel"/></svg> Play the game</span>
     </span>
-    <span class="label">
-      <span class="details"><span class="name"></span><time hidden></time></span>
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 6.8Q4 2 8.1 4.1L26 14Q29.4 16 26 18L8.1 27.9Q4 30 4 25.2Z" fill="currentColor"/></svg></span>
+  </a>
+  <svg class="wave" aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path fill="currentColor" d="M0 24C103 55 209 1 381 23S640 51 846 25S1135 50 1264 24Q1366 4 1440 30V60H0Z"/>
+  </svg>
+</div>
+<main class="wrap">
+  <div class="toolbar">
+    <button class="bubble blue" id="home" hidden><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-back"/></svg> Home</button>
+    <h2 id="heading"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-tv"/></svg> <span>Watch stories</span></h2>
+    <div class="choices" role="radiogroup" aria-label="Story length" hidden>
+      <input class="sr" type="radio" id="five" name="length" value="5" aria-label="5 minutes">
+      <label for="five"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-clock"/></svg> 5 min</label>
+      <input class="sr" type="radio" id="ten" name="length" value="10" aria-label="10 minutes" checked>
+      <label for="ten"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-clock"/></svg> 10 min</label>
+    </div>
+    <button class="bubble blue" id="all" hidden><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-grid"/></svg> All stories <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-next"/></svg></button>
+  </div>
+  <div id="filters" role="group" aria-label="Pick a picture" hidden>
+    <button data-topic="all" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-grid"/></svg> All</button>
+    <button data-topic="ducks" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-d"/></svg> Ducks</button>
+    <button data-topic="trucks" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-t"/></svg> Trucks</button>
+    <button data-topic="water" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-w"/></svg> Water</button>
+    <button data-topic="shapes" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-s"/></svg> Shapes</button>
+  </div>
+  <p class="sr" id="summary" aria-live="polite"></p>
+  <div class="shelf">
+    <section class="episodes" aria-labelledby="heading" aria-busy="true"></section>
+    <aside class="next" hidden>
+      <img alt="" width="960" height="540">
+      <div>
+        <small>Coming soon</small>
+        <h3></h3>
+        <time></time>
+      </div>
+      <span class="countdown" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-lock"/></svg> <span class="remaining"></span></span>
+    </aside>
+  </div>
+  <div class="pages" hidden>
+    <button class="bubble blue" id="prev"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-prev"/></svg> Back</button>
+    <span id="position"></span>
+    <button class="bubble blue" id="more">More <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-next"/></svg></button>
+  </div>
+  <a id="discover" href="play/" hidden>
+    <img alt="" width="640" height="360">
+    <strong></strong>
+    <span class="gold"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-wheel"/></svg> Play the game</span>
+  </a>
+  <p id="notice" hidden role="status"></p>
+  <noscript>Turn on JavaScript to choose a story.</noscript>
+</main>
+<footer><a href="privacy/">Privacy policy for parents</a></footer>
+<template id="card">
+  <a class="story tile" aria-haspopup="dialog">
+    <span class="picture">
+      <img width="960" height="540" alt="">
+      <span class="new" hidden>New!</span>
+      <span class="run"></span>
+    </span>
+    <span class="line">
+      <span class="name"></span>
+      <span class="round" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-play"/></svg><span>Watch</span></span>
     </span>
   </a>
 </template>
@@ -105,6 +123,10 @@
     </svg> For parents</div>
   <h2 id="adults">Follow Loop &amp; Pip</h2>
   <p>New episodes arrive Fridays at 9&nbsp;a.m. Mountain time. Each story comes in two lengths for your family.</p>
+  <section id="schedule" hidden>
+    <h3>Coming up</h3>
+    <ul></ul>
+  </section>
   <a class="subscribe" href="https://www.youtube.com/@LoopAndPip?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to Loop and Pip on YouTube (opens in a new tab)">
     <svg class="tube" viewBox="0 0 28 20" aria-hidden="true" width="25" height="18">
       <path fill="currentColor" fill-rule="evenodd" d="M27.42 3.12A3.52 3.52 0 0 0 24.94.63C22.75.04 14 .04 14 .04S5.25.04 3.06.63A3.52 3.52 0 0 0 .58 3.12C0 5.33 0 10 0 10s0 4.67.58 6.88a3.52 3.52 0 0 0 2.48 2.49c2.19.59 10.94.59 10.94.59s8.75 0 10.94-.59a3.52 3.52 0 0 0 2.48-2.49C28 14.67 28 10 28 10s0-4.67-.58-6.88ZM11.2 5.73v8.54L18.55 10Z"/>

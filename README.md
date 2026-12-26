@@ -2,13 +2,15 @@
 
 [Watch stories](https://loopandpip.com/) · [Episode catalog](docs/episodes.json) · [Privacy policy for parents](https://loopandpip.com/privacy/)
 
-This little website is the picture menu for Loop & Pip. Families can pick a short story or the full episode. The first screen uses local pictures. Only picking a story creates a YouTube privacy-enhanced player. **For parents** opens a local dialog. The subscription link opens @LoopAndPip on YouTube in a new tab. Closing it stops playback. The menu never starts the next episode.
+The island opens [the game](https://loopandpip.com/play/). The menu shows up to four of the newest stories in the chosen length, plus one upcoming countdown. When a fifth story opens, **All stories** shows eight at a time with picture filters. **For parents** lists upcoming releases and links to the channel and privacy policy.
+
+The page uses local pictures and a self-hosted [Fredoka font](docs/art/Fredoka-OFL.txt). Only choosing a video loads the YouTube privacy-enhanced player. Closing it stops playback and returns to the same shelf. For stories with a matching island activity, an optional link shows a game picture. It opens the regular game start screen. The site never starts another episode or the game on its own.
 
 ## Add a story
 
 1. Add a 16∶9 WebP poster to [docs/art](docs/art) at 960 × 540 pixels or larger. Choose a short filename with lowercase letters, numbers and hyphens.
-2. Add one entry to [docs/episodes.json](docs/episodes.json) in display order. Use the filename without its extension for the slug.
-3. Replace each available length’s `null` with its own quoted 11-character YouTube ID. Keep any initial dash or underscore. A missing length displays “Coming soon”. It never substitutes a longer movie.
+2. Append an entry to [docs/episodes.json](docs/episodes.json). Use the filename without its extension for the slug. The menu sorts by release date. Optional `topics` can include `ducks`, `trucks`, `water` and `shapes`. Stories without topics still appear under All. To feature an existing island activity after a story, add the location to `places` in [library.js](docs/library.js) and its matching picture under `docs/art/places/<slug>.webp`.
+3. Replace each available length’s `null` with its own quoted 11-character YouTube ID. Keep any initial dash or underscore. A missing length stays unavailable and appears as “Coming soon” in the parent schedule. It never substitutes a longer movie.
 4. Run `node --test`. Preview the site with `python -m http.server 8000 --bind 127.0.0.1 --directory docs`, then visit [the local menu](http://127.0.0.1:8000/). Check both durations, the Stories button, and the direct link.
 5. GitHub Pages serves `/docs` on `main`. After publishing, check the live site while signed out of YouTube. The site uses relative links so it also works under a project path.
 
@@ -16,6 +18,7 @@ This little website is the picture menu for Loop & Pip. Families can pick a shor
 {
   "slug": "example-story",
   "title": "Example Story",
+  "topics": ["ducks", "water"],
   "releaseAt": "2027-02-05T09:00:00-07:00",
   "videos": { "5": null, "10": null }
 }

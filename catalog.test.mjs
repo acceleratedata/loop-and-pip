@@ -1,4 +1,5 @@
 import { availability, countdown, releaseLabel } from './docs/releases.js'
+import { catalogAt, shelfFor, places, TOPICS } from './docs/library.js'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
@@ -35,11 +36,16 @@ test('page assets are present and no movies are hosted here', () => {
   for (const file of readdirSync(site, {recursive: true, withFileTypes: true})) {
     if (!file.isFile()) continue
     if (file.name === 'CNAME') continue
+    if (file.name === 'Fredoka.ttf' || file.name === 'Fredoka-OFL.txt') {
+      assert.equal(file.parentPath.replaceAll(String.fromCharCode(92), '/').split('/').pop(), 'art')
+      continue
+    }
     // The game under play/ also carries its models, light picture and sounds. Movies stay out everywhere.
     const game = /[\\/]docs[\\/]play(?:[\\/]|$)/.test(file.parentPath)
     assert.match(file.name, game ? /^[\w-]+\.(?:html|css|js|json|png|webp|glb|hdr|mp3)$/ : /^(?:\.nojekyll|[\w-]+\.(?:html|css|js|json|png|webp))$/)
   }
-  for (const asset of ['art/loop-and-pip.png','art/icon.png','stories.js','style.css']) {
+  for (const asset of ['art/loop-and-pip.png','art/icon.png','stories.js','style.css','library.js',
+    'art/Fredoka.ttf','art/island.webp','art/title-game.webp']) {
     assert.ok(read(asset).length)
   }
   assert.doesNotMatch(read('index.html').toString(), /<(iframe|video|audio)\b/i)
@@ -119,4 +125,64 @@ test('the game is linked from the menu and loads only its own files', () => {
     assert.ok(!/^(?:https?:)?\/|^\/\//.test(tag[1]), 'Not a relative link: ' + tag[1])
     assert.ok(read('play/' + tag[1]).length)
   }
+})
+
+test('only the next scheduled release gets a countdown and missing uploads stay unavailable', () => {
+  const other = {...stories[1], videos: {...stories[1].videos, 5: null}}
+  const unordered = [stories[2], other, stories[0], {...stories[3], releaseAt: null}]
+  const launch = Date.parse(stories[0].releaseAt)
+  const short = catalogAt(unordered, 5, launch)
+  const long = catalogAt(unordered, 10, launch)
+  assert.deepEqual(short.open.map(s => s.slug), ['pond'])
+  assert.equal(short.pending[0].slug, 'bridge')
+  assert.equal(long.pending[0].slug, 'rail')
+  assert.equal(short.pending.filter(s => s.state === 'soon').length, 2)
+  const release = Date.parse(stories[1].releaseAt)
+  assert.deepEqual(catalogAt(unordered, 10, release).open.map(s => s.slug), ['rail','pond'])
+  assert.deepEqual(catalogAt(unordered, 5, release).open.map(s => s.slug), ['pond'])
+  assert.equal(catalogAt(unordered, 10, launch - 1).open.length, 0)
+  assert.equal(unordered[0].slug, 'bridge')
+})
+
+test('weekly stories are reachable from the fifth release through a year and beyond', () => {
+  for (const count of [1, 2, 3, 4, 5, 6, 8, 9, 20, 52, 60]) {
+    const records = Array.from({length: count}, (_, i) => ({
+      ...stories[i % 6], slug: 'week-' + i,
+      topics: i % 2 ? ['ducks'] : undefined,
+      releaseAt: new Date(Date.UTC(2027, 0, 1 + 7 * i)).toISOString()
+    }))
+    const { open } = catalogAt(records, 10, Infinity)
+    const home = shelfFor(open, false, 'ducks', 4)
+    assert.equal(home.visible.length, Math.min(count, 4))
+    assert.equal(home.visible[0].slug, 'week-' + (count - 1))
+    assert.equal(home.topic, 'all')
+    const visited = []
+    for (let p = 0; p < Math.ceil(count/8); p++) {
+      const shelf = shelfFor(open, true, 'all', p)
+      assert.equal(shelf.pages, Math.ceil(count/8))
+      assert.ok(shelf.visible.length && shelf.visible.length <= 8)
+      visited.push(...shelf.visible.map(s => s.slug))
+    }
+    assert.deepEqual(visited, records.map(s => s.slug).reverse())
+    const filtered = shelfFor(open, true, 'ducks', 200)
+    assert.equal(filtered.index, filtered.pages - 1)
+    if (count > 1) assert.ok(filtered.visible.every(s => s.topics.includes('ducks')))
+    assert.equal(shelfFor(open, true, 'missing', 0).topic, 'all')
+  }
+})
+
+test('picture filters and island invitations use local artwork and valid topics', () => {
+  for (const key of places.keys()) {
+    assert.ok(slugs.has(key))
+    assert.equal(read('art/places/' + key + '.webp').toString('ascii', 8, 12), 'WEBP')
+  }
+  const html = read('index.html').toString()
+  for (const topic of TOPICS) assert.ok(html.includes('data-topic="' + topic + '"'))
+  for (const entry of stories) {
+    if (entry.topics) assert.ok(Array.isArray(entry.topics) && entry.topics.every(t => TOPICS.includes(t)))
+  }
+  assert.match(html, /font-src 'self'/)
+  assert.match(read('art/Fredoka-OFL.txt').toString(), /SIL OPEN FONT LICENSE/)
+  assert.doesNotMatch(read('style.css').toString(), /https?:|@import/)
+  assert.match(html, /href="play\/"/)
 })

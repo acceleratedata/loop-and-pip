@@ -1,109 +1,184 @@
-import { availability, countdown, releaseLabel } from './releases.js'
+import { countdown, releaseLabel } from './releases.js'
+import { catalogAt, shelfFor, HOME_SIZE, places } from './library.js'
 
-const grid = document.querySelector('.episodes')
-const choices = document.querySelector('.choices')
-const card = document.querySelector('#card')
-const player = document.querySelector('#player')
-const parents = document.querySelector('#parents')
-const family = document.querySelector('.family')
-const screen = document.querySelector('#screen')
-const heading = document.querySelector('#title')
-const direct = document.querySelector('#direct')
-const close = document.querySelector('#close')
+const find = selector => document.querySelector(selector)
+const grid = find('.episodes')
+const choices = find('.choices')
+const card = find('#card')
+const player = find('#player')
+const parents = find('#parents')
+const family = find('.family')
+const screen = find('#screen')
+const heading = find('#title')
+const direct = find('#direct')
+const close = find('#close')
 const duration = () => choices.querySelector(':checked').value
+const filters = find('#filters')
+const upcoming = find('.next')
+const discover = find('#discover')
+const schedule = find('#schedule')
+const home = find('#home')
+const all = find('#all')
+const previous = find('#prev')
+const more = find('#more')
+
+let episodes = []
+let browsing = false
+let topic = 'all'
+let page = 0
+let now = Date.now
+let timer
+let playing
 
 family.addEventListener('click', () => parents.showModal())
 parents.querySelector('.dismiss').addEventListener('click', () => parents.close())
 family.hidden = false
 
-let now = Date.now
-let timer
-
-function enable(view, id, label) {
-  view.removeAttribute('role')
-  view.querySelector('.countdown').hidden = true
-  view.querySelector('time').hidden = true
-  view.href = 'https://youtu.be/' + id
+function poster(episode, newest) {
+  const view = card.content.firstElementChild.cloneNode(true)
+  const minutes = duration()
+  const label = episode.title + ' · ' + minutes + ' minutes'
+  view.dataset.slug = episode.slug
+  view.querySelector('img').src = 'art/' + episode.slug + '.webp'
+  view.querySelector('.name').textContent = episode.title
+  view.querySelector('.run').textContent = minutes + ' min'
+  view.querySelector('.new').hidden = !newest
+  view.href = 'https://youtu.be/' + episode.id
   view.setAttribute('aria-label', 'Play ' + label)
-  view.setAttribute('aria-haspopup', 'dialog')
   view.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return
     event.preventDefault()
     view.focus({ preventScroll: true })
-    play(id, label, view.href)
+    playing = episode.slug
+    play(episode.id, label, view.href)
   })
+  return view
 }
 
-// A child taps a locked story too. Let the lock wiggle, so the tap is answered.
-function nudge(event) {
-  const view = event.currentTarget
-  if (view.hasAttribute('href')) return
-  view.classList.remove('nudge')
-  void view.offsetWidth
-  view.classList.add('nudge')
+function showSchedule(pending) {
+  schedule.hidden = !pending.length
+  schedule.querySelector('ul').replaceChildren(...pending.map(item => {
+    const row = document.createElement('li')
+    const name = document.createElement('span')
+    const when = document.createElement('span')
+    name.textContent = item.title
+    when.textContent = item.at ? releaseLabel(item.at) : 'Coming soon'
+    row.append(name, when)
+    return row
+  }))
 }
 
-// Update only the counters. Keep focus and any open player intact at release.
-function draw(episodes) {
+function showNext(item) {
   clearTimeout(timer)
-  const minutes = duration()
-  const cards = document.createDocumentFragment()
-  const pending = new Set()
-  const start = now()
-  for (const [index, episode] of episodes.entries()) {
-    const view = card.content.firstElementChild.cloneNode(true)
-    const poster = view.querySelector('img')
-    poster.src = 'art/' + episode.slug + '.webp'
-    if (index >= 6) poster.loading = 'lazy'
-    view.querySelector('.name').textContent = episode.title
-    const label = episode.title + ' · ' + minutes + ' minutes'
-    const edition = availability(episode, minutes, start)
-    if (edition.state === 'open') {
-      enable(view, edition.id, label)
-    } else if (edition.state === 'locked') {
-      const date = view.querySelector('time')
-      date.dateTime = episode.releaseAt
-      date.textContent = releaseLabel(edition.at)
-      date.hidden = false
-      view.addEventListener('click', nudge)
-      view.setAttribute('role', 'group')
-      view.setAttribute('aria-label', label + ' · Locked until ' + date.textContent)
-      view.querySelector('.countdown').hidden = false
-      pending.add({view, label, episode, at: edition.at, remaining: view.querySelector('.remaining')})
-    } else {
-      view.querySelector('.soon').hidden = false
-      view.setAttribute('role', 'group')
-      view.setAttribute('aria-label', label + ' · Coming soon')
-    }
-    cards.append(view)
-  }
-  grid.replaceChildren(cards)
-  grid.setAttribute('aria-busy', 'false')
-  function announce() {
-    const n = grid.querySelectorAll('a[href]').length
-    document.querySelector('#summary').textContent =
-      n + (n === 1 ? ' story' : ' stories') + ' available at ' + minutes + ' minutes.'
-  }
+  upcoming.hidden = !item || browsing
+  if (!item) return
+  const date = upcoming.querySelector('time')
+  const badge = upcoming.querySelector('.countdown')
+  upcoming.querySelector('img').src = 'art/' + item.slug + '.webp'
+  upcoming.querySelector('h3').textContent = item.title
+  badge.hidden = date.hidden = !item.at
+  if (!item.at) return
+  date.dateTime = item.releaseAt
+  date.textContent = releaseLabel(item.at)
+  const remaining = badge.querySelector('.remaining')
+  // The first scheduled item drives both views. Only rebuild at an unlock.
   function tick() {
-    const current = now()
-    let delay = 60000
-    for (const item of pending) {
-      const left = item.at - current
-      if (left <= 0) {
-        enable(item.view, item.episode.videos[minutes], item.label)
-        pending.delete(item)
-        announce()
-      } else {
-        const text = countdown(left)
-        if (item.remaining.textContent !== text) item.remaining.textContent = text
-        delay = Math.min(delay, left, left <= 86400000 ? 1000 : 60000)
-      }
-    }
-    if (pending.size) timer = setTimeout(tick, delay)
+    const left = item.at - now()
+    if (left <= 0) return draw()
+    const text = countdown(left)
+    if (remaining.textContent !== text) remaining.textContent = text
+    timer = setTimeout(tick, Math.min(left, left <= 86400000 ? 1000 : 60000))
   }
-  announce()
   tick()
 }
+
+upcoming.addEventListener('click', () => {
+  upcoming.classList.remove('nudge')
+  void upcoming.offsetWidth
+  upcoming.classList.add('nudge')
+})
+
+function draw() {
+  if (!episodes.length) return
+  const focused = document.activeElement?.dataset.slug
+  const { open, pending } = catalogAt(episodes, duration(), now())
+  const shelf = shelfFor(open, browsing, topic, page)
+  topic = shelf.topic
+  page = shelf.index
+  document.body.classList.toggle('browsing', browsing)
+  find('.hero').hidden = browsing
+  home.hidden = !browsing
+  all.hidden = browsing || open.length <= HOME_SIZE
+  find('#heading span').textContent = browsing ? 'All stories' : 'Watch stories'
+  filters.hidden = !browsing || !shelf.topics.length
+  for (const button of filters.children) {
+    const key = button.dataset.topic
+    button.hidden = key !== 'all' && !shelf.topics.includes(key)
+    button.setAttribute('aria-pressed', key === topic)
+  }
+  find('.pages').hidden = !browsing || shelf.pages <= 1
+  previous.disabled = page === 0
+  more.disabled = page + 1 >= shelf.pages
+  const position = (page + 1) + ' of ' + shelf.pages
+  find('#position').textContent = position
+  find('.shelf').classList.toggle('first', !browsing && open.length === 1)
+  grid.dataset.count = shelf.visible.length
+  grid.replaceChildren(...shelf.visible.map(item => poster(item, !browsing && item === open[0])))
+  grid.setAttribute('aria-busy', 'false')
+  find('#notice').hidden = !!open.length
+  find('#notice').textContent = 'No ' + duration() + '-minute stories yet.'
+  find('#summary').textContent = shelf.total + (shelf.total === 1 ? ' story' : ' stories') +
+    ' available at ' + duration() + ' minutes.' + (browsing && shelf.pages > 1 ? ' Page ' + position : '')
+  if (focused) {
+    const target = [...grid.children].find(link => link.dataset.slug === focused)
+    const fallback = target || grid.firstElementChild
+    fallback?.focus({ preventScroll: true })
+  }
+  showSchedule(pending)
+  showNext(pending[0])
+}
+
+function changeView(library) {
+  browsing = library
+  page = 0
+  topic = 'all'
+  discover.hidden = true
+  draw()
+  window.scrollTo(0, 0)
+  const target = browsing ? home : all.hidden ? choices.querySelector(':checked') : all
+  target.focus({ preventScroll: true })
+}
+
+all.addEventListener('click', () => {
+  history.pushState({ library: true }, '')
+  changeView(true)
+})
+home.addEventListener('click', () => {
+  if (history.state?.library) history.back()
+  else changeView(false)
+})
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  topic = button.dataset.topic
+  page = 0
+  discover.hidden = true
+  draw()
+})
+function turn(delta) {
+  page += delta
+  discover.hidden = true
+  draw()
+  window.scrollTo(0, 0)
+  grid.firstElementChild?.focus({ preventScroll: true })
+}
+previous.addEventListener('click', () => turn(-1))
+more.addEventListener('click', () => turn(1))
+choices.addEventListener('change', () => {
+  page = 0
+  discover.hidden = true
+  draw()
+})
 
 // No remote thumbnails, YouTube scripts or player connections on the shelf.
 function play(id, label, url) {
@@ -118,24 +193,40 @@ function play(id, label, url) {
   direct.href = url
   player.showModal()
   screen.replaceChildren(frame)
-  history.pushState({ story: id }, '')
+  history.pushState({ story: true, library: browsing }, '')
 }
 
 function stop() {
   screen.replaceChildren()
   direct.removeAttribute('href')
   player.close()
+  // A voluntary game link, never an automatic redirect or another player.
+  const place = places.get(playing)
+  discover.hidden = !place
+  if (place) {
+    discover.querySelector('img').src = 'art/places/' + playing + '.webp'
+    discover.querySelector('strong').textContent = 'Find ' + place + ' on the island!'
+  }
+  // A release can replace the original link while its video is open.
+  const current = [...grid.children].find(item => item.dataset.slug === playing)
+  const target = current || grid.firstElementChild || choices.querySelector(':checked')
+  target.focus({ preventScroll: true })
+  playing = undefined
 }
 function leave() {
-  stop()
   if (history.state?.story) history.back()
+  else stop()
 }
 close.addEventListener('click', leave)
 player.addEventListener('cancel', event => {
   event.preventDefault()
   leave()
 })
-window.addEventListener('popstate', () => { if (player.open) stop() })
+window.addEventListener('popstate', event => {
+  if (player.open) stop()
+  const library = !!event.state?.library
+  if (browsing !== library) changeView(library)
+})
 window.addEventListener('pagehide', () => { if (player.open) stop() })
 
 // Arrow navigation uses the actual rows, skipping unavailable editions.
@@ -173,15 +264,17 @@ async function load() {
     // Pages sends a current Date even for CDN hits. Age describes cached content.
     now = () => served + (performance.now() - received)
   }
-  const episodes = await response.json()
+  episodes = await response.json()
   if (!Array.isArray(episodes) || !episodes.length || episodes.some(episode =>
     !/^[a-z0-9-]+$/.test(episode.slug) || !episode.title ||
+    (episode.topics !== undefined && !Array.isArray(episode.topics)) ||
     !['5', '10'].every(key => episode.videos[key] === null ||
       (typeof episode.videos[key] === 'string' && /^[a-zA-Z0-9_-]{11}$/.test(episode.videos[key])))
   )) throw Error('Check the episode list')
-  choices.addEventListener('change', () => draw(episodes))
-  draw(episodes)
-  window.addEventListener('pageshow', event => { if (event.persisted) draw(episodes) })
+  choices.hidden = false
+  browsing = !!history.state?.library
+  draw()
+  window.addEventListener('pageshow', event => { if (event.persisted) draw() })
 }
 load().catch(() => {
   grid.setAttribute('aria-busy', 'false')
